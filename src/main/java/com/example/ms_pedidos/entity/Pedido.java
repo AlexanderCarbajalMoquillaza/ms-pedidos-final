@@ -51,7 +51,7 @@ public class Pedido {
     protected void onCreate() {
         fechaCreacion = LocalDateTime.now();
         if (estado == null) {
-            estado = EstadoPedido.PENDIENTE;
+            estado = EstadoPedido.RECIBIDO;
         }
     }
 }

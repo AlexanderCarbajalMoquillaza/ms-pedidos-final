@@ -59,12 +59,14 @@ public class PedidoController {
         if (estadoStr == null) {
             throw new IllegalArgumentException("El campo 'estado' es requerido en el cuerpo de la petición");
         }
-        
+
+        EstadoPedido estado;
         try {
-            EstadoPedido estado = EstadoPedido.valueOf(estadoStr.toUpperCase());
-            return ResponseEntity.ok(pedidoService.actualizarEstado(id, estado));
+            estado = EstadoPedido.valueOf(estadoStr.toUpperCase());
         } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException("Estado no válido. Los valores permitidos son: PENDIENTE, COMPLETADO, CANCELADO");
+            throw new IllegalArgumentException(
+                    "Estado no válido. Valores: RECIBIDO, EN_PREPARACION, LISTO, ENTREGADO, CANCELADO");
         }
+        return ResponseEntity.ok(pedidoService.actualizarEstado(id, estado));
     }
 }
